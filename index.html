@@ -1,7 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cill Dara RFC — The Big Bad Book of Fines</title>
+
 <!-- ======================================================================
-    EDIT THIS ONE LINE. Paste your Apps Script /exec URL between the quotes.
-    ====================================================================== -->
+     EDIT THIS ONE LINE. Paste your Apps Script /exec URL between the quotes.
+     ====================================================================== -->
 <script>var APP = "https://script.google.com/macros/s/AKfycbxbxg3UVm4ldGO65RMDm4XZ22EBScbGQ3fqFlhICf0J8YhSGI7hl2rDsTT3jdrVz_U/exec";</script>
 
 <style>
-:root{--club:#B0161F;--club-deep:#7C0F16;--chalk:#FBFBF9;--ink:#16211C;--muted:#5E6B63}
+  :root{--club:#B0161F;--club-deep:#7C0F16;--chalk:#FBFBF9;--ink:#16211C;--muted:#5E6B63}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;background:var(--chalk);
+       color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;
+       padding:28px;text-align:center;line-height:1.5}
+  .card{max-width:420px}
+  h1{font-size:30px;font-weight:800;line-height:1.1;color:var(--club);margin-bottom:10px}
+  p{color:var(--muted);font-size:15px}
+  a.btn{display:inline-block;margin-top:22px;background:var(--club);color:#fff;text-decoration:none;
+        font-weight:700;font-size:16px;padding:15px 26px;border-radius:9px}
+  a.btn:hover{background:var(--club-deep)}
+  a.btn:focus-visible{outline:3px solid #0A5AA8;outline-offset:3px}
+  .warn{margin-top:22px;font-size:14px;color:var(--club)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>The Big Bad Book of Fines</h1>
+    <p id="msg">Taking you to the book…</p>
+    <a class="btn" id="go" href="#">Open the book</a>
+    <p class="warn" id="warn" hidden>This page has not been set up yet — the app link is still a placeholder.</p>
+  </div>
+
+<script>
+(function () {
+  var ok = APP.indexOf('http') === 0;
+  if (!ok) {
+    document.getElementById('msg').textContent = '';
+    document.getElementById('go').setAttribute('hidden', '');
+    document.getElementById('warn').removeAttribute('hidden');
+    return;
+  }
+  document.getElementById('go').href = APP;
+  // Send them on. The button stays as a fallback if the redirect is blocked.
+  window.location.replace(APP);
+})();
+</script>
+</body>
+</html>
